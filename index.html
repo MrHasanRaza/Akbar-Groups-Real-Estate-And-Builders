@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Akbar Groups · Real Estate & Builders</title>
+  <!-- Fonts & Tailwind -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Font Awesome Icons (for simplicity) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Inter', sans-serif; background: #F7F5F0; color: #1C2430; }
+    .font-serif { font-family: 'Playfair Display', serif; }
+    .gold { color: #C9A86A; }
+    .bg-navy { background: #0B1220; }
+    .bg-slate { background: #151D2B; }
+    .border-gold { border-color: #C9A86A; }
+    .text-gold { color: #C9A86A; }
+    .text-muted { color: #667085; }
+    .bg-ivory { background: #F7F5F0; }
+    .shadow-premium { box-shadow: 0 20px 40px -12px rgba(11,18,32,0.08), 0 8px 24px -6px rgba(11,18,32,0.02); }
+    .shadow-card { box-shadow: 0 8px 24px rgba(11,18,32,0.04), 0 2px 4px rgba(11,18,32,0.02); }
+    .hover-lift { transition: all 0.3s ease; }
+    .hover-lift:hover { transform: translateY(-4px); box-shadow: 0 24px 48px -12px rgba(11,18,32,0.12); }
+    .hero-overlay { background: linear-gradient(135deg, rgba(11,18,32,0.75) 0%, rgba(11,18,32,0.3) 80%); }
+    .hero-bg { background-image: url('https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=1600&q=80'); background-size: cover; background-position: center; }
+    .btn-gold { background: #C9A86A; color: #0B1220; }
+    .btn-gold:hover { background: #b8975a; color: #0B1220; }
+    .btn-outline-gold { border: 1.5px solid #C9A86A; color: #C9A86A; background: transparent; }
+    .btn-outline-gold:hover { background: #C9A86A; color: #0B1220; }
+    .sticky-nav { backdrop-filter: blur(12px); background: rgba(11,18,32,0.85); transition: all 0.25s ease; }
+    .section-pad { padding: 5rem 1.5rem; }
+    @media (min-width: 1024px) { .section-pad { padding: 7rem 4rem; } }
+    .gold-line::after { content: ''; display: block; width: 60px; height: 3px; background: #C9A86A; margin: 1rem 0 1.5rem 0; }
+    .gold-line-center::after { margin: 1rem auto 1.5rem auto; }
+    .floating-whatsapp { position: fixed; bottom: 28px; right: 28px; z-index: 999; }
+    .mobile-sticky { position: fixed; bottom: 0; left: 0; right: 0; z-index: 998; background: rgba(11,18,32,0.95); backdrop-filter: blur(8px); padding: 0.75rem 1rem; display: flex; justify-content: space-around; border-top: 1px solid rgba(201,168,106,0.2); }
+    @media (min-width: 640px) { .mobile-sticky { display: none; } }
+    .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 2rem; }
+    .card-premium { background: white; border-radius: 16px; overflow: hidden; transition: all 0.25s; border: 1px solid rgba(201,168,106,0.1); }
+    .card-premium:hover { border-color: #C9A86A; }
+    .scroll-reveal { opacity: 0; transform: translateY(24px); transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1); }
+    .scroll-reveal.show { opacity: 1; transform: translateY(0); }
+    .service-icon { font-size: 2.25rem; color: #C9A86A; margin-bottom: 1rem; }
+    .property-tag { background: rgba(201,168,106,0.12); color: #C9A86A; padding: 0.2rem 0.8rem; border-radius: 100px; font-size: 0.7rem; font-weight: 600; letter-spacing: 0.3px; }
+    .footer-link { color: rgba(255,255,255,0.7); transition: color 0.2s; }
+    .footer-link:hover { color: #C9A86A; }
+    input, select, textarea { background: white; border: 1px solid #e2e8f0; border-radius: 12px; padding: 0.75rem 1rem; width: 100%; transition: 0.2s; font-size: 0.95rem; }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: #C9A86A; box-shadow: 0 0 0 3px rgba(201,168,106,0.15); }
+    .btn-primary { background: #0B1220; color: white; padding: 0.75rem 2rem; border-radius: 100px; font-weight: 500; transition: 0.2s; border: none; }
+    .btn-primary:hover { background: #1C2430; transform: scale(1.02); }
+    .btn-gold { background: #C9A86A; color: #0B1220; padding: 0.75rem 2rem; border-radius: 100px; font-weight: 500; transition: 0.2s; border: none; }
+    .btn-gold:hover { background: #b8975a; transform: scale(1.02); }
+    /* mobile nav */
+    .mobile-menu { background: #0B1220; position: fixed; inset: 0; z-index: 1000; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 2rem; transform: translateX(100%); transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1); }
+    .mobile-menu.open { transform: translateX(0); }
+    .mobile-menu a { color: white; font-size: 1.5rem; font-weight: 400; letter-spacing: 1px; border-bottom: 1px solid rgba(201,168,106,0.2); padding-bottom: 0.5rem; }
+    .mobile-menu a:hover { color: #C9A86A; }
+  </style>
+</head>
+<body>
+
+  <!-- ========== CONFIG (centralized) ========== -->
+  <script>
+    window.BUSINESS = {
+      name: "Akbar Groups Real Estate And Builders",
+      phone: "03336955557",
+      whatsapp: "03336955557",
+      address: "3rd Floor, Plot 181, Office 9, Main Blvd, Phase 4 Civic Center, Bahria Town, Islamabad, 46000, Pakistan",
+      googleReviewsUrl: "https://g.page/akbargroups?review",
+      googleMapsUrl: "https://maps.google.com/?q=33.5709,73.0651",
+      social: { facebook: "#", instagram: "#", whatsapp: "https://wa.me/923336955557" }
+    };
+  </script>
+
+  <!-- ========== NAVBAR ========== -->
+  <nav class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-navy/90 backdrop-blur-md border-b border-white/5" id="navbar">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center h-20 lg:h-24">
+      <div class="flex items-center gap-2">
+        <span class="text-2xl font-serif font-bold text-white tracking-tight">Akbar <span class="text-gold">Groups</span></span>
+        <span class="hidden lg:inline-block text-xs text-gold/70 border-l border-gold/30 pl-3 ml-1">Real Estate · Builders</span>
+      </div>
+      <div class="hidden lg:flex items-center gap-8 text-sm font-medium text-white/80">
+        <a href="#home" class="hover:text-gold transition">Home</a>
+        <a href="#about" class="hover:text-gold transition">About</a>
+        <a href="#services" class="hover:text-gold transition">Services</a>
+        <a href="#properties" class="hover:text-gold transition">Properties</a>
+        <a href="#projects" class="hover:text-gold transition">Projects</a>
+        <a href="#contact" class="hover:text-gold transition">Contact</a>
+        <a href="#" class="btn-gold text-sm px-5 py-2.5 rounded-full font-semibold shadow-md hover:shadow-lg transition">Book a Consultation</a>
+        <a href="tel:03336955557" class="text-gold hover:text-white transition"><i class="fas fa-phone-alt mr-1"></i></a>
+        <a href="https://wa.me/923336955557" target="_blank" class="text-gold hover:text-white transition"><i class="fab fa-whatsapp text-lg"></i></a>
+      </div>
+      <!-- mobile hamburger -->
+      <button class="lg:hidden text-white text-2xl focus:outline-none" id="menuToggle">
+        <i class="fas fa-bars"></i>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ========== MOBILE MENU ========== -->
+  <div class="mobile-menu" id="mobileMenu">
+    <button class="absolute top-8 right-8 text-white text-3xl" id="closeMenu"><i class="fas fa-times"></i></button>
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#services">Services</a>
+    <a href="#properties">Properties</a>
+    <a href="#projects">Projects</a>
+    <a href="#contact">Contact</a>
+    <a href="#" class="btn-gold px-8 py-3 rounded-full text-base">Book a Consultation</a>
+    <div class="flex gap-6 text-gold text-xl mt-4">
+      <a href="tel:03336955557"><i class="fas fa-phone-alt"></i></a>
+      <a href="https://wa.me/923336955557" target="_blank"><i class="fab fa-whatsapp"></i></a>
+    </div>
+  </div>
+
+  <!-- ========== HERO ========== -->
+  <section id="home" class="relative min-h-screen flex items-center hero-bg bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=1600&q=80');">
+    <div class="absolute inset-0 hero-overlay"></div>
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-32 text-white">
+      <div class="max-w-3xl">
+        <div class="flex items-center gap-3 mb-4">
+          <span class="text-gold text-sm font-semibold tracking-widest uppercase"><i class="fas fa-star text-gold mr-1"></i> 5.0 Google Rating · 104+ Reviews</span>
+        </div>
+        <h1 class="font-serif text-4xl md:text-6xl lg:text-7xl font-bold leading-tight tracking-tight">
+          Building Trust. <br><span class="text-gold">Creating Value.</span> Shaping Better Spaces.
+        </h1>
+        <p class="text-lg md:text-xl text-white/80 mt-6 max-w-2xl leading-relaxed">
+          Akbar Groups Real Estate And Builders provides trusted real-estate, property and development solutions designed around long-term value and confident investment.
+        </p>
+        <div class="flex flex-wrap gap-4 mt-8">
+          <a href="#properties" class="btn-gold px-8 py-3.5 rounded-full font-semibold text-base shadow-xl hover:shadow-2xl transition">Explore Properties</a>
+          <a href="#" class="btn-outline-gold px-8 py-3.5 rounded-full font-semibold text-base border-2 transition">Book a Consultation</a>
+        </div>
+        <div class="flex items-center gap-6 mt-10 text-sm text-white/70">
+          <span><i class="fas fa-check-circle text-gold mr-1"></i> Trusted since 2015</span>
+          <span><i class="fas fa-home text-gold mr-1"></i> Premium Properties</span>
+          <span class="hidden sm:inline"><i class="fas fa-user-tie text-gold mr-1"></i> Expert Guidance</span>
+        </div>
+        <div class="mt-8 flex items-center gap-2 text-white/40 text-xs">
+          <i class="fas fa-chevron-down animate-bounce"></i> <span>Scroll to explore</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== STATS BAR ========== -->
+  <section class="bg-navy border-y border-white/5 py-10">
+    <div class="max-w-7xl mx-auto px-4 stats-grid text-center text-white">
+      <div><span class="text-3xl font-bold text-gold">5.0★</span><p class="text-sm text-white/60 mt-1">Google Rating</p></div>
+      <div><span class="text-3xl font-bold text-gold">104+</span><p class="text-sm text-white/60 mt-1">Verified Reviews</p></div>
+      <div><span class="text-3xl font-bold text-gold">100%</span><p class="text-sm text-white/60 mt-1">Client Focused</p></div>
+      <div><span class="text-3xl font-bold text-gold">Premium</span><p class="text-sm text-white/60 mt-1">Property Solutions</p></div>
+    </div>
+  </section>
+
+  <!-- ========== ABOUT ========== -->
+  <section id="about" class="section-pad bg-ivory">
+    <div class="max-w-7xl mx-auto grid lg:grid-cols-2 gap-12 items-center">
+      <div class="order-2 lg:order-1">
+        <span class="text-gold text-sm font-semibold tracking-widest uppercase">About Akbar Groups</span>
+        <h2 class="font-serif text-3xl md:text-4xl font-bold mt-2 leading-tight">A Trusted Name in Real Estate &amp; Property Solutions</h2>
+        <div class="gold-line"></div>
+        <p class="text-muted text-lg leading-relaxed">We are a premier real-estate consultancy and development firm based in Islamabad, dedicated to transparency, professional guidance, and long-term client relationships. Our team combines deep local market knowledge with investment-focused thinking to deliver exceptional results.</p>
+        <ul class="mt-6 space-y-2 text-sm">
+          <li><i class="fas fa-check-circle text-gold mr-2"></i> Trust &amp; Transparency</li>
+          <li><i class="fas fa-check-circle text-gold mr-2"></i> Property Expertise &amp; Investment Focus</li>
+          <li><i class="fas fa-check-circle text-gold mr-2"></i> Client-Centric Approach</li>
+        </ul>
+        <a href="#" class="inline-block mt-8 text-gold font-semibold border-b-2 border-gold/30 hover:border-gold transition">Discover Our Story <i class="fas fa-arrow-right ml-2"></i></a>
+      </div>
+      <div class="order-1 lg:order-2">
+        <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800&q=80" alt="Luxury property" class="rounded-2xl shadow-premium w-full object-cover h-80 lg:h-96" loading="lazy">
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== SERVICES ========== -->
+  <section id="services" class="section-pad bg-white">
+    <div class="max-w-7xl mx-auto text-center">
+      <span class="text-gold text-sm font-semibold tracking-widest uppercase">Our Services</span>
+      <h2 class="font-serif text-3xl md:text-4xl font-bold mt-2">Premium Real Estate Solutions</h2>
+      <div class="gold-line gold-line-center"></div>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 mt-10">
+        <div class="card-premium p-6 text-left hover-lift"><div class="service-icon"><i class="fas fa-home"></i></div><h4 class="font-bold text-lg">Property Buying</h4><p class="text-muted text-sm mt-1">Professional guidance for residential &amp; commercial purchases.</p></div>
+        <div class="card-premium p-6 text-left hover-lift"><div class="service-icon"><i class="fas fa-handshake"></i></div><h4 class="font-bold text-lg">Property Selling</h4><p class="text-muted text-sm mt-1">Strategic marketing &amp; buyer connection for optimal value.</p></div>
+        <div class="card-premium p-6 text-left hover-lift"><div class="service-icon"><i class="fas fa-chart-line"></i></div><h4 class="font-bold text-lg">Property Investment</h4><p class="text-muted text-sm mt-1">Investment consultation &amp; opportunity evaluation.</p></div>
+        <div class="card-premium p-6 text-left hover-lift"><div class="service-icon"><i class="fas fa-comments"></i></div><h4 class="font-bold text-lg">Real Estate Consultation</h4><p class="text-muted text-sm mt-1">Goal-based professional guidance.</p></div>
+        <div class="card-premium p-6 text-left hover-lift"><div class="service-icon"><i class="fas fa-bullhorn"></i></div><h4 class="font-bold text-lg">Property Marketing</h4><p class="text-muted text-sm mt-1">Premium presentation &amp; digital marketing.</p></div>
+        <div class="card-premium p-6 text-left hover-lift"><div class="service-icon"><i class="fas fa-hard-hat"></i></div><h4 class="font-bold text-lg">Construction &amp; Development</h4><p class="text-muted text-sm mt-1">Support for development &amp; construction opportunities.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== FEATURED PROPERTIES ========== -->
+  <section id="properties" class="section-pad bg-ivory">
+    <div class="max-w-7xl mx-auto">
+      <div class="flex justify-between items-end flex-wrap gap-4">
+        <div><span class="text-gold text-sm font-semibold tracking-widest uppercase">Featured</span><h2 class="font-serif text-3xl md:text-4xl font-bold mt-1">Premium Properties</h2></div>
+        <a href="#" class="text-gold font-semibold border-b-2 border-gold/30 hover:border-gold transition">View All Properties <i class="fas fa-arrow-right ml-2"></i></a>
+      </div>
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mt-8">
+        <!-- Property cards (demo) -->
+        <div class="card-premium shadow-card"><img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=600&q=80" class="w-full h-52 object-cover" alt="property"><div class="p-5"><div class="flex justify-between"><span class="property-tag">Featured</span><span class="text-gold font-bold">$450,000</span></div><h4 class="font-bold text-lg mt-2">Modern Villa</h4><p class="text-muted text-sm">Bahria Town, Islamabad</p><div class="flex gap-4 text-sm text-muted mt-2"><span><i class="fas fa-bed"></i> 5</span><span><i class="fas fa-bath"></i> 4</span><span><i class="fas fa-ruler-combined"></i> 350 sq.yd</span></div><a href="#" class="mt-4 inline-block text-gold font-medium text-sm border-b border-gold/30 hover:border-gold">View Details →</a></div></div>
+        <div class="card-premium shadow-card"><img src="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?w=600&q=80" class="w-full h-52 object-cover" alt="property"><div class="p-5"><div class="flex justify-between"><span class="property-tag">Luxury</span><span class="text-gold font-bold">$620,000</span></div><h4 class="font-bold text-lg mt-2">Executive Suite</h4><p class="text-muted text-sm">DHA, Islamabad</p><div class="flex gap-4 text-sm text-muted mt-2"><span><i class="fas fa-bed"></i> 4</span><span><i class="fas fa-bath"></i> 3</span><span><i class="fas fa-ruler-combined"></i> 280 sq.yd</span></div><a href="#" class="mt-4 inline-block text-gold font-medium text-sm border-b border-gold/30 hover:border-gold">View Details →</a></div></div>
+        <div class="card-premium shadow-card"><img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=600&q=80" class="w-full h-52 object-cover" alt="property"><div class="p-5"><div class="flex justify-between"><span class="property-tag">Investment</span><span class="text-gold font-bold">$320,000</span></div><h4 class="font-bold text-lg mt-2">Commercial Plaza</h4><p class="text-muted text-sm">Blue Area, Islamabad</p><div class="flex gap-4 text-sm text-muted mt-2"><span><i class="fas fa-store"></i> Retail</span><span><i class="fas fa-car"></i> Parking</span></div><a href="#" class="mt-4 inline-block text-gold font-medium text-sm border-b border-gold/30 hover:border-gold">View Details →</a></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== PROJECTS ========== -->
+  <section id="projects" class="section-pad bg-navy text-white">
+    <div class="max-w-7xl mx-auto text-center">
+      <span class="text-gold text-sm font-semibold tracking-widest uppercase">Our Projects</span>
+      <h2 class="font-serif text-3xl md:text-4xl font-bold mt-2">Premium Developments</h2>
+      <div class="gold-line gold-line-center"></div>
+      <div class="grid md:grid-cols-3 gap-6 mt-10">
+        <div class="bg-white/5 backdrop-blur-sm rounded-2xl overflow-hidden border border-white/5 hover:border-gold/40 transition"><img src="https://images.unsplash.com/photo-1576941089067-2de3c901e126?w=600&q=80" class="w-full h-48 object-cover" alt="project"><div class="p-5 text-left"><span class="text-xs bg-gold/20 text-gold px-3 py-1 rounded-full">Completed</span><h4 class="font-bold text-xl mt-2">Emerald Heights</h4><p class="text-white/60 text-sm">Bahria Town · 2025</p><p class="text-white/70 text-sm mt-1">Luxury residential towers with panoramic views.</p><a href="#" class="text-gold text-sm font-medium mt-3 inline-block border-b border-gold/30 hover:border-gold">View Project →</a></div></div>
+        <div class="bg-white/5 backdrop-blur-sm rounded-2xl overflow-hidden border border-white/5 hover:border-gold/40 transition"><img src="https://images.unsplash.com/photo-1576941089067-2de3c901e126?w=600&q=80" class="w-full h-48 object-cover" alt="project"><div class="p-5 text-left"><span class="text-xs bg-amber-500/20 text-amber-400 px-3 py-1 rounded-full">Ongoing</span><h4 class="font-bold text-xl mt-2">Civic Center Plaza</h4><p class="text-white/60 text-sm">Phase 4 · 2026</p><p class="text-white/70 text-sm mt-1">Mixed-use commercial & residential complex.</p><a href="#" class="text-gold text-sm font-medium mt-3 inline-block border-b border-gold/30 hover:border-gold">View Project →</a></div></div>
+        <div class="bg-white/5 backdrop-blur-sm rounded-2xl overflow-hidden border border-white/5 hover:border-gold/40 transition"><img src="https://images.unsplash.com/photo-1576941089067-2de3c901e126?w=600&q=80" class="w-full h-48 object-cover" alt="project"><div class="p-5 text-left"><span class="text-xs bg-blue-500/20 text-blue-400 px-3 py-1 rounded-full">Upcoming</span><h4 class="font-bold text-xl mt-2">Park View Estate</h4><p class="text-white/60 text-sm">Margalla Hills · 2027</p><p class="text-white/70 text-sm mt-1">Eco-friendly luxury villas with nature trails.</p><a href="#" class="text-gold text-sm font-medium mt-3 inline-block border-b border-gold/30 hover:border-gold">View Project →</a></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== WHY CHOOSE US ========== -->
+  <section class="section-pad bg-ivory">
+    <div class="max-w-7xl mx-auto grid lg:grid-cols-2 gap-12">
+      <div><span class="text-gold text-sm font-semibold tracking-widest uppercase">Why Choose Us</span><h2 class="font-serif text-3xl md:text-4xl font-bold mt-2">Why Clients Choose Akbar Groups</h2><div class="gold-line"></div><ul class="space-y-4 text-base"><li class="flex items-start gap-3"><i class="fas fa-check-circle text-gold mt-1"></i> <span><strong>Professional Guidance</strong> – Expert advice at every step.</span></li><li class="flex items-start gap-3"><i class="fas fa-check-circle text-gold mt-1"></i> <span><strong>Transparent Communication</strong> – Clear, honest dealings.</span></li><li class="flex items-start gap-3"><i class="fas fa-check-circle text-gold mt-1"></i> <span><strong>Client-Centric Approach</strong> – Your goals drive our strategy.</span></li><li class="flex items-start gap-3"><i class="fas fa-check-circle text-gold mt-1"></i> <span><strong>Market Knowledge</strong> – Deep local expertise in Islamabad.</span></li><li class="flex items-start gap-3"><i class="fas fa-check-circle text-gold mt-1"></i> <span><strong>Investment-Focused</strong> – We think long-term value.</span></li></ul></div>
+      <div class="bg-navy rounded-3xl p-8 text-white flex flex-col justify-center"><h3 class="font-serif text-2xl font-bold">5.0 ★ Google Rating</h3><p class="text-white/70 text-lg mt-2">104+ verified reviews from satisfied clients.</p><div class="flex gap-4 mt-6"><a href="#" class="btn-gold px-6 py-2.5 rounded-full text-sm font-semibold">View Reviews</a><a href="https://wa.me/923336955557" class="border border-gold/50 text-gold px-6 py-2.5 rounded-full text-sm font-semibold hover:bg-gold/10 transition"><i class="fab fa-whatsapp mr-1"></i> WhatsApp</a></div></div>
+    </div>
+  </section>
+
+  <!-- ========== INVESTMENT CTA ========== -->
+  <section class="relative py-20 bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1600585154526-990dced4db0d?w=1400&q=80');"><div class="absolute inset-0 bg-navy/80"></div><div class="relative max-w-4xl mx-auto text-center text-white px-4"><h2 class="font-serif text-4xl md:text-5xl font-bold">Looking for the Right Property Investment?</h2><p class="text-white/80 text-lg mt-4">Speak with our team and explore property opportunities aligned with your goals.</p><div class="flex flex-wrap justify-center gap-4 mt-8"><a href="#" class="btn-gold px-8 py-3.5 rounded-full font-semibold text-base shadow-xl">Book a Consultation</a><a href="tel:03336955557" class="btn-outline-gold px-8 py-3.5 rounded-full font-semibold text-base border-2"><i class="fas fa-phone-alt mr-2"></i>Call Now</a><a href="https://wa.me/923336955557" target="_blank" class="bg-green-600 hover:bg-green-700 text-white px-8 py-3.5 rounded-full font-semibold text-base transition"><i class="fab fa-whatsapp mr-2"></i>WhatsApp Us</a></div></div></section>
+
+  <!-- ========== TESTIMONIALS ========== -->
+  <section class="section-pad bg-white">
+    <div class="max-w-4xl mx-auto text-center"><span class="text-gold text-sm font-semibold tracking-widest uppercase">Testimonials</span><h2 class="font-serif text-3xl md:text-4xl font-bold mt-2">What Our Clients Say</h2><div class="gold-line gold-line-center"></div>
+      <div class="grid md:grid-cols-2 gap-6 mt-8">
+        <div class="bg-ivory p-6 rounded-2xl text-left shadow-card"><div class="text-gold text-xl">★★★★★</div><p class="text-muted mt-2">"Professional and transparent. They helped us find the perfect home in Bahria Town."</p><p class="font-semibold mt-4">— Ahmed R.</p><p class="text-xs text-muted">Property Buyer</p></div>
+        <div class="bg-ivory p-6 rounded-2xl text-left shadow-card"><div class="text-gold text-xl">★★★★★</div><p class="text-muted mt-2">"Excellent investment advice. We secured a high-return commercial unit thanks to their team."</p><p class="font-semibold mt-4">— Sara K.</p><p class="text-xs text-muted">Investor</p></div>
+      </div>
+      <div class="mt-8"><a href="#" class="text-gold font-semibold border-b-2 border-gold/30 hover:border-gold transition">View all 104+ Google Reviews <i class="fas fa-arrow-right ml-2"></i></a></div>
+    </div>
+  </section>
+
+  <!-- ========== CONTACT & FORM ========== -->
+  <section id="contact" class="section-pad bg-ivory">
+    <div class="max-w-7xl mx-auto grid lg:grid-cols-2 gap-12">
+      <div><span class="text-gold text-sm font-semibold tracking-widest uppercase">Contact</span><h2 class="font-serif text-3xl md:text-4xl font-bold mt-2">Get in Touch</h2><div class="gold-line"></div><p class="text-muted text-lg">Akbar Groups Real Estate And Builders</p><div class="mt-6 space-y-4"><p><i class="fas fa-phone-alt text-gold w-6"></i> <a href="tel:03336955557" class="hover:text-gold">0333-6955557</a></p><p><i class="fas fa-map-marker-alt text-gold w-6"></i> 3rd Floor, Plot 181, Office 9, Main Blvd, Phase 4 Civic Center, Bahria Town, Islamabad</p><p><i class="fab fa-whatsapp text-gold w-6"></i> <a href="https://wa.me/923336955557" target="_blank" class="hover:text-gold">WhatsApp</a></p></div>
+        <div class="mt-6"><a href="https://maps.google.com/?q=33.5709,73.0651" target="_blank" class="text-gold font-medium border-b border-gold/30 hover:border-gold">Get Directions <i class="fas fa-arrow-right ml-2"></i></a></div>
+      </div>
+      <div class="bg-white p-6 rounded-2xl shadow-premium"><h3 class="font-bold text-xl mb-4">Request a Consultation</h3><form id="contactForm"><div class="grid grid-cols-2 gap-4"><input type="text" placeholder="Full Name" required><input type="tel" placeholder="Phone" required></div><input type="email" placeholder="Email" class="mt-4" required><select class="mt-4"><option>Service Interested In</option><option>Property Buying</option><option>Property Selling</option><option>Investment</option><option>Consultation</option></select><select class="mt-4"><option>Property Type</option><option>Residential</option><option>Commercial</option><option>Land</option></select><textarea rows="3" placeholder="Message" class="mt-4"></textarea><button type="submit" class="btn-gold w-full mt-4 py-3 rounded-full font-semibold text-base">Request a Consultation</button></form></div>
+    </div>
+  </section>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="bg-navy text-white/70 border-t border-white/5 pt-16 pb-6">
+    <div class="max-w-7xl mx-auto px-4 grid grid-cols-2 md:grid-cols-4 gap-8">
+      <div><h4 class="text-white font-semibold text-sm uppercase tracking-wider">Company</h4><ul class="mt-4 space-y-2 text-sm"><li><a href="#" class="footer-link">About</a></li><li><a href="#" class="footer-link">Services</a></li><li><a href="#" class="footer-link">Properties</a></li><li><a href="#" class="footer-link">Projects</a></li></ul></div>
+      <div><h4 class="text-white font-semibold text-sm uppercase tracking-wider">Services</h4><ul class="mt-4 space-y-2 text-sm"><li><a href="#" class="footer-link">Property Buying</a></li><li><a href="#" class="footer-link">Property Selling</a></li><li><a href="#" class="footer-link">Investment</a></li><li><a href="#" class="footer-link">Consultation</a></li></ul></div>
+      <div><h4 class="text-white font-semibold text-sm uppercase tracking-wider">Contact</h4><ul class="mt-4 space-y-2 text-sm"><li><a href="tel:03336955557" class="footer-link">0333-6955557</a></li><li><a href="#" class="footer-link">Bahria Town, Islamabad</a></li><li><a href="#" class="footer-link"><i class="fab fa-whatsapp mr-1"></i> WhatsApp</a></li></ul></div>
+      <div><h4 class="text-white font-semibold text-sm uppercase tracking-wider">Social</h4><div class="flex gap-4 mt-4 text-xl"><a href="#" class="footer-link"><i class="fab fa-facebook-f"></i></a><a href="#" class="footer-link"><i class="fab fa-instagram"></i></a><a href="https://wa.me/923336955557" class="footer-link"><i class="fab fa-whatsapp"></i></a></div></div>
+    </div>
+    <div class="max-w-7xl mx-auto px-4 mt-12 pt-6 border-t border-white/5 text-sm flex flex-col md:flex-row justify-between items-center gap-2"><span>© 2026 Akbar Groups Real Estate And Builders. All Rights Reserved.</span><span><a href="#" class="footer-link mr-4">Privacy Policy</a><a href="#" class="footer-link">Terms & Conditions</a></span></div>
+  </footer>
+
+  <!-- ========== FLOATING WHATSAPP ========== -->
+  <a href="https://wa.me/923336955557?text=Hello%20Akbar%20Groups%20Real%20Estate%20And%20Builders%2C%20I%20would%20like%20to%20inquire%20about%20your%20property%20services." target="_blank" class="floating-whatsapp bg-green-500 text-white p-4 rounded-full shadow-2xl hover:bg-green-600 transition flex items-center justify-center w-14 h-14"><i class="fab fa-whatsapp text-3xl"></i></a>
+
+  <!-- ========== MOBILE STICKY ========== -->
+  <div class="mobile-sticky"><a href="tel:03336955557" class="text-white text-sm"><i class="fas fa-phone-alt text-gold mr-1"></i> Call</a><a href="https://wa.me/923336955557" target="_blank" class="text-white text-sm"><i class="fab fa-whatsapp text-gold mr-1"></i> WhatsApp</a><a href="#" class="text-white text-sm bg-gold/20 px-4 py-1.5 rounded-full"><i class="fas fa-calendar-alt mr-1"></i> Consult</a></div>
+
+  <!-- ========== SCRIPTS ========== -->
+  <script>
+    // Mobile menu
+    const menuToggle = document.getElementById('menuToggle');
+    const closeMenu = document.getElementById('closeMenu');
+    const mobileMenu = document.getElementById('mobileMenu');
+    if (menuToggle && closeMenu && mobileMenu) {
+      menuToggle.addEventListener('click', () => mobileMenu.classList.add('open'));
+      closeMenu.addEventListener('click', () => mobileMenu.classList.remove('open'));
+      mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => mobileMenu.classList.remove('open')));
+    }
+    // Navbar scroll effect
+    window.addEventListener('scroll', () => {
+      const nav = document.getElementById('navbar');
+      if (window.scrollY > 80) nav.classList.add('bg-navy/95', 'shadow-lg');
+      else nav.classList.remove('bg-navy/95', 'shadow-lg');
+    });
+    // Form submission (demo)
+    document.getElementById('contactForm')?.addEventListener('submit', function(e) {
+      e.preventDefault();
+      alert('Thank you! Our team will reach out shortly.');
+      this.reset();
+    });
+    // Scroll reveal (simple)
+    const reveals = document.querySelectorAll('.scroll-reveal');
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => { if(entry.isIntersecting) entry.target.classList.add('show'); });
+    }, { threshold: 0.1 });
+    reveals.forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
